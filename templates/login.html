@@ -1,0 +1,144 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SLMS Login</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, sans-serif;
+        }
+
+        body{
+            min-height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+
+            background:
+            linear-gradient(
+                rgba(0,0,0,0.45),
+                rgba(0,0,0,0.45)
+            ),
+            url('https://png.pngtree.com/thumb_back/fh260/background/20220718/pngtree-businessman-choosing-the-right-person-job-find-pick-photo-image_26816016.jpg');
+
+            background-size:cover;
+            background-position:center;
+            background-repeat:no-repeat;
+            background-attachment:fixed;
+        }
+
+        .card{
+            background:rgba(255,255,255,0.75);
+            width:420px;
+            padding:40px;
+            border-radius:15px;
+            text-align:center;
+            box-shadow:0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        h1{
+            color:#6B705C;
+            margin-bottom:10px;
+            font-size:38px;
+        }
+
+        h2{
+            color:#555;
+            font-size:20px;
+            margin-bottom:30px;
+            font-weight:normal;
+        }
+
+        form{
+            display:flex;
+            flex-direction:column;
+            gap:15px;
+        }
+
+        label{
+            text-align:left;
+            color:#6B705C;
+            font-weight:bold;
+        }
+
+        input{
+            padding:12px;
+            border:1px solid #ccc;
+            border-radius:8px;
+            outline:none;
+        }
+
+        input:focus{
+            border:2px solid #6B705C;
+        }
+
+        button{
+            background:#6B705C;
+            color:white;
+            border:none;
+            padding:12px;
+            border-radius:8px;
+            font-size:16px;
+            font-weight:bold;
+            cursor:pointer;
+            transition:0.3s;
+            margin-top:10px;
+        }
+
+        button:hover{
+            background:#4F5444;
+        }
+
+        p{
+            margin-top:15px;
+            color:#333;
+        }
+
+        a{
+            color:#6B705C;
+            text-decoration:none;
+            font-weight:bold;
+        }
+
+        a:hover{
+            color:#4F5444;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>SLMS LOGIN</h1>
+        <h2>Staff Leave Management System</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label>Username</label>
+            <input type="text" name="username" required>
+
+            <label>Password</label>
+            <input type="password" name="password" required>
+
+            <button type="submit">LOGIN</button>
+        </form>
+
+        <p>
+            Don't have an account?
+            <a href="{% url 'register' %}">REGISTER</a>
+        </p>
+
+        <p>
+            <a href="{% url 'home' %}">Back to Home</a>
+        </p>
+    </div>
+
+</body>
+</html>
+```

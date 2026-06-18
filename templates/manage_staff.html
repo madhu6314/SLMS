@@ -1,0 +1,170 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Staff - SLMS</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, sans-serif;
+        }
+
+        body{
+            min-height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+
+            background:
+            linear-gradient(
+                rgba(0,0,0,0.45),
+                rgba(0,0,0,0.45)
+            ),
+            url('https://png.pngtree.com/thumb_back/fh260/background/20220718/pngtree-businessman-choosing-the-right-person-job-find-pick-photo-image_26816016.jpg');
+
+            background-size:cover;
+            background-position:center;
+            background-repeat:no-repeat;
+            background-attachment:fixed;
+        }
+
+        .card{
+            width:850px;
+            background:rgba(255,255,255,0.75);
+            padding:40px;
+            border-radius:15px;
+            box-shadow:0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        h2{
+            text-align:center;
+            color:#6B705C;
+            margin-bottom:25px;
+            font-size:32px;
+        }
+
+        .top-actions{
+            text-align:center;
+            margin-bottom:25px;
+        }
+
+        .btn{
+            text-decoration:none;
+            background:#6B705C;
+            color:white;
+            padding:10px 20px;
+            border-radius:8px;
+            font-weight:bold;
+            transition:0.3s;
+        }
+
+        .btn:hover{
+            background:#4F5444;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            background:white;
+            border-radius:10px;
+            overflow:hidden;
+        }
+
+        th{
+            background:#6B705C;
+            color:white;
+            padding:15px;
+        }
+
+        td{
+            padding:15px;
+            text-align:center;
+            border-bottom:1px solid #ddd;
+        }
+
+        tr:hover{
+            background:#f5f5f5;
+        }
+
+        .edit-btn{
+            text-decoration:none;
+            color:#6B705C;
+            font-weight:bold;
+            margin-right:15px;
+        }
+
+        .delete-btn{
+            text-decoration:none;
+            color:#c0392b;
+            font-weight:bold;
+        }
+
+        .bottom-link{
+            text-align:center;
+            margin-top:25px;
+        }
+
+        .bottom-link a{
+            text-decoration:none;
+            color:#6B705C;
+            font-weight:bold;
+        }
+
+        .bottom-link a:hover{
+            color:#4F5444;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+
+        <h2>Manage Staff</h2>
+
+        <div class="top-actions">
+            <a href="{% url 'add_staff' %}" class="btn">+ Add Staff</a>
+        </div>
+
+        <table>
+            <tr>
+                <th>Username</th>
+                <th>Actions</th>
+            </tr>
+
+            {% for i in staff_list %}
+            <tr>
+                <td>{{i.username}}</td>
+                <td>
+                    <a href="{% url 'edit_staff' i.id %}" class="edit-btn">Edit</a>
+
+                    <a href="{% url 'delete_staff' i.id %}"
+                       class="delete-btn"
+                       onclick="return confirm('Are You Sure?')">
+                       Delete
+                    </a>
+                </td>
+            </tr>
+
+            {% empty %}
+            <tr>
+                <td colspan="2">No Staff Found</td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <div class="bottom-link">
+            <a href="{% url 'admin_dashboard' %}">
+                Back to Dashboard
+            </a>
+        </div>
+
+    </div>
+
+</body>
+</html>
+```
